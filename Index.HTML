@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>غرفة تجارة الرمثا </title>
+<meta name="description" content="الموقع الرسمي لغرفة تجارة الرمثا: خدمات، أخبار، دليل المنتسبين وطرق التواصل.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ===================== Design Tokens ===================== */
+  :root{
+    --paper:#F5F6F8;
+    --surface:#FFFFFF;
+    --navy-950:#0B1F35;
+    --navy-800:#14375E;
+    --navy-700:#1B4A78;
+    --emerald-600:#0C6B4A;
+    --emerald-500:#118059;
+    --gold-500:#B08A2E;
+    --gold-300:#D9BE7A;
+    --ink-900:#1A2230;
+    --ink-600:#4C5768;
+    --ink-400:#7C8697;
+    --line:#DCE1E8;
+    --line-strong:#B9C2CE;
+    --radius:10px;
+    --shadow-sm: 0 1px 2px rgba(11,31,53,.06), 0 1px 1px rgba(11,31,53,.04);
+    --shadow-md: 0 8px 24px rgba(11,31,53,.10);
+    --shadow-lg: 0 20px 48px rgba(11,31,53,.16);
+    --font-display:'Cairo', 'Tajawal', sans-serif;
+    --font-body:'Tajawal', 'Cairo', sans-serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    font-family:var(--font-body);
+    background:var(--paper);
+    color:var(--ink-900);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  img{ max-width:100%; display:block; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  section{ position:relative; }
+  .container{ width:100%; max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  h1,h2,h3,h4{ font-family:var(--font-display); color:var(--navy-950); line-height:1.3; }
+
+  :focus-visible{
+    outline:3px solid var(--gold-500);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ===================== Custom Scrollbar ===================== */
+  ::-webkit-scrollbar{ width:10px; }
+  ::-webkit-scrollbar-track{ background:var(--paper); }
+  ::-webkit-scrollbar-thumb{
+    background:var(--navy-800);
+    border-radius:10px;
+    border:2px solid var(--paper);
+  }
+  ::-webkit-scrollbar-thumb:hover{ background:var(--gold-500); }
+  html{
+    scrollbar-width:thin;
+    scrollbar-color:var(--navy-800) var(--paper);
+  }
+
+  /* ===================== Seal Signature Element ===================== */
+  .seal{
+    --seal-size:74px;
+    width:var(--seal-size); height:var(--seal-size);
+    border-radius:50%;
+    border:2px solid var(--gold-500);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+    flex-shrink:0;
+    background:
+      radial-gradient(circle at center, rgba(176,138,46,.06), transparent 65%);
+  }
+  .seal::before{
+    content:"";
+    position:absolute; inset:6px;
+    border-radius:50%;
+    border:1px dashed var(--gold-300);
+  }
+  .seal-mark{
+    font-family:var(--font-display);
+    font-weight:900;
+    font-size:16px;
+    color:var(--gold-500);
+    letter-spacing:.5px;
+  }
+
+  /* ===================== Eyebrow / Section Heads ===================== */
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:var(--font-display);
+    font-weight:700; font-size:13px;
+    letter-spacing:.5px;
+    color:var(--emerald-600);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:""; width:26px; height:2px; background:var(--gold-500); display:inline-block;
+  }
+  .section-head{ max-width:680px; margin-bottom:44px; }
+  .section-head h2{ font-size:clamp(26px,3.4vw,38px); font-weight:800; margin-bottom:12px; }
+  .section-head p{ color:var(--ink-600); font-size:17px; }
+  .section-pad{ padding:88px 0; }
+  .divider-ledger{
+    height:1px;
+    background-image: linear-gradient(to left, var(--line-strong) 0 6px, transparent 6px 14px);
+    background-size: 14px 1px;
+    width:100%;
+  }
+
+  /* ===================== Header ===================== */
+  .site-header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(11,31,53,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    transition:padding .25s ease;
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .site-header.shrink .header-inner{ padding:10px 0; }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-logo{
+    width:64px; height:64px; border-radius:50%;
+    border:none;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; color:var(--gold-300); text-align:center; line-height:1.2;
+    font-family:var(--font-display); font-weight:700;
+    flex-shrink:0;
+    overflow:hidden;
+  }
+  .brand-text .t1{ font-family:var(--font-display); font-weight:800; color:#fff; font-size:17px; }
+  .brand-text .t2{ font-size:11.5px; color:var(--gold-300); letter-spacing:.4px; }
+
+  .main-nav{ display:flex; align-items:center; gap:2px; }
+  .main-nav a{
+    padding:10px 16px; font-size:14.5px; color:#E7EAEF; font-weight:500;
+    border-radius:7px; transition:background .2s, color .2s;
+  }
+  .main-nav a:hover{ background:rgba(255,255,255,.08); color:#fff; }
+
+  .nav-cta{
+    background:var(--gold-500); color:var(--navy-950); font-family:var(--font-display);
+    font-weight:700; padding:10px 20px; border-radius:8px; font-size:14px;
+    transition:background .2s, transform .2s;
+  }
+  .nav-cta:hover{ background:var(--gold-300); transform:translateY(-1px); }
+
+  .nav-toggle{
+    display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;
+    z-index:110;
+  }
+  .nav-toggle span{ width:24px; height:2px; background:#fff; border-radius:2px; transition:transform .25s ease, opacity .25s ease; }
+  .site-header.open .nav-toggle span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .site-header.open .nav-toggle span:nth-child(2){ opacity:0; }
+  .site-header.open .nav-toggle span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  /* ===================== Hero ===================== */
+  .hero{
+    background:
+      radial-gradient(circle at 85% 10%, rgba(176,138,46,.18), transparent 42%),
+      radial-gradient(circle at 10% 90%, rgba(12,107,74,.28), transparent 45%),
+      linear-gradient(160deg, var(--navy-950) 0%, var(--navy-800) 62%, var(--navy-700) 100%);
+    color:#fff;
+    padding:80px 0 0;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;
+    padding-bottom:70px;
+  }
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid rgba(217,190,122,.4);
+    padding:7px 16px; border-radius:999px; font-size:13px;
+    color:var(--gold-300); font-weight:600; margin-bottom:24px;
+  }
+  .hero h1{
+    color:#fff; font-size:clamp(34px,4.6vw,54px); font-weight:900; line-height:1.25;
+    margin-bottom:22px;
+  }
+  .hero h1 em{ font-style:normal; color:var(--gold-300); }
+  .hero p{ color:#C9D2DE; font-size:18px; max-width:520px; margin-bottom:34px; }
+  .hero-actions{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-display); font-weight:700; font-size:15px;
+    padding:14px 26px; border-radius:9px; border:1.5px solid transparent;
+    cursor:pointer; transition:transform .2s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn-gold{ background:var(--gold-500); color:var(--navy-950); }
+  .btn-gold:hover{ background:var(--gold-300); transform:translateY(-2px); }
+  .btn-ghost{ border-color:rgba(255,255,255,.35); color:#fff; }
+  .btn-ghost:hover{ border-color:#fff; transform:translateY(-2px); }
+  .btn-solid{ background:var(--emerald-600); color:#fff; }
+  .btn-solid:hover{ background:var(--emerald-500); transform:translateY(-2px); }
+
+  .hero-stats{ display:flex; gap:28px; margin-top:46px; flex-wrap:wrap; }
+  .hero-stat .num{ font-family:var(--font-display); font-weight:900; font-size:26px; color:#fff; }
+  .hero-stat .lbl{ font-size:12.5px; color:#9FACC0; }
+
+  .hero-visual{
+    aspect-ratio:3/2; border-radius:16px;
+    overflow:hidden;
+  }
+
+  .hero-wave{ height:56px; }
+
+  /* ===================== About Summary strip ===================== */
+  .about-summary{
+    background:var(--surface);
+    padding:56px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .summary-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+  .summary-grid h3{ font-size:22px; margin-bottom:10px; }
+  .summary-grid p{ color:var(--ink-600); }
+
+  /* ===================== Quick Services strip ===================== */
+  .quick-services{ padding:70px 0 20px; }
+  .quick-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .quick-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 20px; text-align:center; box-shadow:var(--shadow-sm);
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .quick-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--gold-300); }
+  .quick-icon{
+    width:52px; height:52px; border-radius:50%; margin:0 auto 16px;
+    background:linear-gradient(145deg, var(--navy-800), var(--navy-950));
+    display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--gold-300);
+  }
+  .quick-card h4{ font-size:15.5px; margin-bottom:6px; }
+  .quick-card p{ font-size:13px; color:var(--ink-600); }
+
+  .section-alt{ background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+
+  /* ===================== About Us full ===================== */
+  .about-cols{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-bottom:60px; }
+  .value-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px 24px;
+  }
+  .value-card .num{ font-family:var(--font-display); font-weight:900; font-size:13px; color:var(--gold-500); margin-bottom:14px; }
+  .value-card h4{ font-size:18px; margin-bottom:10px; }
+  .value-card p{ font-size:14px; color:var(--ink-600); }
+
+  .quote-block{
+    display:grid; grid-template-columns:.85fr 1.15fr; gap:44px; align-items:center;
+    background:var(--navy-950); color:#fff; border-radius:16px; padding:48px; margin-bottom:64px;
+  }
+  .quote-block blockquote{ font-family:var(--font-display); font-size:20px; font-weight:600; line-height:1.7; color:#F1EFE6; }
+  .quote-block .who{ margin-top:20px; color:var(--gold-300); font-size:14px; }
+
+  .org-chart{ display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .org-top{
+    background:var(--navy-950); color:#fff; padding:16px 30px; border-radius:9px;
+    font-family:var(--font-display); font-weight:700; font-size:14.5px;
+  }
+  .org-line{ width:1.5px; height:22px; background:var(--line-strong); }
+  .org-row{ display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+  .org-item{
+    background:var(--surface); border:1px solid var(--line); border-radius:9px;
+    padding:14px 20px; font-size:13.5px; font-weight:600; color:var(--navy-800);
+    box-shadow:var(--shadow-sm); text-align:center; min-width:170px;
+  }
+
+  /* ===================== Services ===================== */
+  .services-list{ display:flex; flex-direction:column; gap:14px; }
+  .service-item{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+  }
+  .service-summary{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:22px 24px; cursor:pointer; list-style:none;
+  }
+  .service-summary::-webkit-details-marker{ display:none; }
+  .service-left{ display:flex; align-items:center; gap:16px; }
+  .service-icon{
+    width:44px; height:44px; border-radius:9px; flex-shrink:0;
+    background:rgba(12,107,74,.08); color:var(--emerald-600);
+    display:flex; align-items:center; justify-content:center; font-size:19px;
+  }
+  .service-title{ font-family:var(--font-display); font-weight:700; font-size:16px; }
+  .service-desc{ font-size:13px; color:var(--ink-600); margin-top:3px; }
+  .chevron{ transition:transform .25s ease; color:var(--ink-400); font-size:14px; flex-shrink:0; }
+  details[open] .chevron{ transform:rotate(180deg); }
+  .service-content{ padding:0 24px 24px; border-top:1px solid var(--line); }
+  .service-content-inner{ padding-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .service-content h5{ font-size:13.5px; font-family:var(--font-display); color:var(--navy-800); margin-bottom:10px; }
+  .service-content ul{ display:flex; flex-direction:column; gap:8px; }
+  .service-content li{ font-size:13.5px; color:var(--ink-600); display:flex; gap:8px; align-items:flex-start; }
+  .service-content li::before{ content:"—"; color:var(--gold-500); flex-shrink:0; }
+
+  /* ===================== Contact ===================== */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  .contact-form{ display:flex; flex-direction:column; gap:16px; }
+  .form-row{ display:flex; flex-direction:column; gap:6px; }
+  .form-row label{ font-size:13px; font-weight:700; color:var(--navy-800); font-family:var(--font-display); }
+  .form-row input, .form-row textarea{
+    padding:13px 16px; border:1.5px solid var(--line-strong); border-radius:8px;
+    font-family:var(--font-body); font-size:14px; background:var(--surface); resize:vertical;
+  }
+  .form-row input:focus, .form-row textarea:focus{ border-color:var(--emerald-600); }
+  .form-error{ font-size:12px; color:#B3261E; min-height:16px; }
+  .form-note{ font-size:12.5px; color:var(--ink-400); }
+  #formSuccess{
+    display:none; background:rgba(12,107,74,.08); border:1px solid rgba(12,107,74,.25); color:var(--emerald-600);
+    padding:14px 18px; border-radius:8px; font-size:13.5px; font-weight:600; margin-bottom:16px;
+  }
+
+  .contact-info-card{
+    background:var(--navy-950); color:#fff; border-radius:16px; padding:36px; margin-bottom:24px;
+  }
+  .info-line{ display:flex; gap:14px; padding:14px 0; border-bottom:1px solid rgba(255,255,255,.1); }
+  .info-line:last-child{ border-bottom:none; }
+  .info-icon{
+    width:38px; height:38px; border-radius:9px; background:rgba(217,190,122,.14); color:var(--gold-300);
+    display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;
+  }
+  .info-line .t1{ font-size:11.5px; color:#9FACC0; }
+  .info-line .t2{ font-size:14.5px; font-weight:600; }
+  .social-row{ display:flex; gap:10px; margin-top:22px; }
+  .social-row a{
+    width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.25);
+    display:flex; align-items:center; justify-content:center; font-size:14px; transition:background .2s, border-color .2s;
+  }
+  .social-row a:hover{ background:var(--gold-500); border-color:var(--gold-500); color:var(--navy-950); }
+  .map-placeholder{ min-height:200px; }
+
+  /* ===================== Footer ===================== */
+  .site-footer{ background:var(--navy-950); color:#9FACC0; padding:60px 0 26px; }
+  .footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; margin-bottom:44px; }
+  .footer-brand .t1{ font-family:var(--font-display); font-weight:800; color:#fff; font-size:17px; margin-bottom:10px; }
+  .footer-brand p{ font-size:13.5px; line-height:1.8; max-width:280px; }
+  .footer-col h5{ font-family:var(--font-display); color:#fff; font-size:14px; margin-bottom:16px; }
+  .footer-col ul{ display:flex; flex-direction:column; gap:10px; }
+  .footer-col a{ font-size:13.5px; color:#9FACC0; transition:color .2s; }
+  .footer-col a:hover{ color:var(--gold-300); }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.1); padding-top:22px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+    font-size:12.5px; color:#7686A0;
+  }
+
+  /* ===================== Back to top ===================== */
+  .to-top{
+    position:fixed; bottom:26px; left:26px; z-index:90;
+    width:46px; height:46px; border-radius:50%;
+    background:var(--navy-950); color:var(--gold-300); border:1px solid rgba(217,190,122,.4);
+    display:flex; align-items:center; justify-content:center; font-size:17px; cursor:pointer;
+    opacity:0; visibility:hidden; transform:translateY(10px);
+    transition:opacity .25s, transform .25s, visibility .25s;
+    box-shadow:var(--shadow-md);
+  }
+  .to-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+
+  /* ===================== Responsive ===================== */
+  @media (max-width:980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-visual{ order:-1; aspect-ratio:16/9; }
+    .quick-grid{ grid-template-columns:repeat(2,1fr); }
+    .about-cols{ grid-template-columns:1fr; }
+    .quote-block{ grid-template-columns:1fr; padding:32px; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+    .service-content-inner{ grid-template-columns:1fr; }
+  }
+  @media (max-width:760px){
+    .main-nav, .nav-cta{ display:none; }
+    .nav-toggle{ display:flex; }
+    .site-header.open .main-nav{
+      display:flex; flex-direction:column; position:absolute; top:100%; right:0; left:0;
+      background:var(--navy-950); padding:12px 24px 20px; gap:2px; border-bottom:1px solid rgba(255,255,255,.1);
+    }
+    .site-header.open .nav-cta{ display:inline-flex; margin:10px 24px 20px; align-self:flex-start; }
+    .quick-grid{ grid-template-columns:1fr 1fr; }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+    .summary-grid{ grid-template-columns:1fr; }
+    .hero-stats{ gap:20px; }
+    .brand-logo{ width:48px; height:48px; }
+  }
+  @media (max-width:480px){
+    .quick-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr; }
+    .section-pad{ padding:60px 0; }
+    .quote-block{ padding:24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== Header ===================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#home" class="brand">
+      <div class="brand-logo">
+        <img src="logo.png" alt="شعار غرفة تجارة الرمثا" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
+      </div>
+      <div class="brand-text">
+        <div class="t1">غرفة تجارة الرمثا</div>
+        <div class="t2">RAMTHA CHAMBER OF COMMERCE</div>
+      </div>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">الرئيسية</a>
+      <a href="#about">عن الغرفة</a>
+      <a href="#services">الخدمات</a>
+      <a href="#contact">اتصل بنا</a>
+    </nav>
+    <a href="#contact" class="nav-cta">أصدر شهادتك</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="فتح القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===================== Hero ===================== -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="seal" style="--seal-size:22px;"><span class="seal-mark" style="font-size:9px;">غ.ر</span></span>
+        الهيئة الرسمية للتجارة في لواء الرمثا
+      </div>
+      <h1>الواجهة الرقمية <em>للتجارة والاستثمار</em> في الرمثا</h1>
+      <p>نُسهّل إجراءات التجار، ونُصدر الوثائق الرسمية، ونربط قطاع الأعمال المحلي بفرص النمو — بخدمة أقرب وأسرع وأكثر شفافية.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-gold">استعرض الخدمات</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">+1,200</div><div class="lbl">منشأة منتسبة</div></div>
+        <div class="hero-stat"><div class="num">+40</div><div class="lbl">عاماً من الخدمة</div></div>
+        <div class="hero-stat"><div class="num">5</div><div class="lbl">أقسام إدارية</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <img src="siteHeader.jpg" alt="مبنى غرفة تجارة الرمثا" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+    </div>
+  </div>
+  <div class="hero-wave"></div>
+</section>
+
+<!-- ===================== About Summary ===================== -->
+<section class="about-summary">
+  <div class="container summary-grid">
+    <div>
+      <div class="eyebrow">نبذة سريعة</div>
+      <h3>رؤية تخدم التاجر، ورسالة تبني الاقتصاد المحلي</h3>
+      <p>غرفة تجارة الرمثا مؤسسة تمثل القطاع التجاري في لواء الرمثا، وتعمل كحلقة وصل بين التجار والجهات الرسمية لتعزيز النمو الاقتصادي الإقليمي، عبر خدمات تسجيل وتوثيق وتمثيل تجاري متكاملة.</p>
+    </div>
+    <div style="border-radius:10px; overflow:hidden; min-height:130px;">
+      <img src="Business.png" alt="صورة توضيحية" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Quick Services ===================== -->
+<section class="quick-services">
+  <div class="container">
+    <div class="quick-grid">
+      <div class="quick-card">
+        <div class="quick-icon">📄</div>
+        <h4>إصدار شهادة منشأ</h4>
+        <p>توثيق منشأ البضائع المصدّرة خلال 24 ساعة</p>
+      </div>
+      <div class="quick-card">
+        <div class="quick-icon">🔍</div>
+        <h4>الاستعلام عن عضوية</h4>
+        <p>تحقّق من تسجيل أي منشأة في الغرفة فوراً</p>
+      </div>
+      <div class="quick-card">
+        <div class="quick-icon">🖊️</div>
+        <h4>تصديق المستندات</h4>
+        <p>تصديق الفواتير والعقود التجارية رسمياً</p>
+      </div>
+      <div class="quick-card">
+        <div class="quick-icon">⚖️</div>
+        <h4>استشارات قانونية</h4>
+        <p>دعم التجار في النزاعات والاستفسارات القانونية</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== About Us full ===================== -->
+<section class="section-pad section-alt" id="about">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">عن الغرفة</div>
+      <h2>رؤيتنا، رسالتنا، وأهدافنا</h2>
+      <p>نعمل منذ عقود كصوت رسمي للقطاع التجاري في الرمثا، وشريك موثوق لكل منشأة تسعى للنمو.</p>
+    </div>
+
+    <div class="about-cols">
+      <div class="value-card">
+        <div class="num">الرؤية</div>
+        <h4>ريادة تجارية إقليمية</h4>
+        <p>أن نكون الجهة المرجعية الأولى لدعم التجارة والاستثمار في لواء الرمثا، بخدمات رقمية متطورة وشراكة فاعلة مع القطاعين العام والخاص.</p>
+      </div>
+      <div class="value-card">
+        <div class="num">الرسالة</div>
+        <h4>خدمة تنافسية وشفافة</h4>
+        <p>تمثيل مصالح التجار، وتيسير إجراءاتهم الرسمية، وربطهم بالفرص الاقتصادية، ضمن بيئة عمل تحكمها الكفاءة والشفافية.</p>
+      </div>
+      <div class="value-card">
+        <div class="num">الأهداف</div>
+        <h4>نمو مستدام للقطاع</h4>
+        <p>تطوير البنية الرقمية للخدمات، وتوسيع قاعدة المنتسبين، وتعزيز التعاون بين المؤسسات التجارية والجهات الحكومية.</p>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <div style="border-radius:10px; overflow:hidden; min-height:180px;">
+        <img src="Executive.png" alt="رئيس مجلس الإدارة" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div>
+        <blockquote>"نؤمن بأن نجاح التاجر هو نجاح للمجتمع بأكمله، ونعمل يومياً على تقصير المسافة بين طموح رجل الأعمال وإجراء الدولة."</blockquote>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-bottom:36px;">
+      <div class="eyebrow">الهيكل التنظيمي</div>
+      <h2 style="font-size:26px;">الأقسام الرئيسية للغرفة</h2>
+    </div>
+    <div class="org-chart">
+      <div class="org-top">مجلس الإدارة والإدارة العامة</div>
+      <div class="org-line"></div>
+      <div class="org-row">
+        <div class="org-item">قسم تقنية المعلومات والأنظمة الرقمية</div>
+        <div class="org-item">قسم الخدمات التجارية والشهادات</div>
+        <div class="org-item">القسم الإداري وشؤون الموظفين</div>
+        <div class="org-item">قسم الشؤون المالية</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Services ===================== -->
+<section class="section-pad" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">الخدمات الإلكترونية والتجارية</div>
+      <h2>خدمات تُنجز بخطوات واضحة</h2>
+      <p>تعرّفي على المستندات والإجراءات المطلوبة لكل خدمة قبل الحضور إلى مقر الغرفة.</p>
+    </div>
+
+    <div class="services-list">
+      <details class="service-item" open>
+        <summary class="service-summary">
+          <div class="service-left">
+            <div class="service-icon">📝</div>
+            <div>
+              <div class="service-title">تسجيل منشأة تجارية جديدة</div>
+              <div class="service-desc">انضمام المنشآت الجديدة لعضوية الغرفة</div>
+            </div>
+          </div>
+          <span class="chevron">▾</span>
+        </summary>
+        <div class="service-content">
+          <div class="service-content-inner">
+            <div>
+              <h5>المستندات المطلوبة</h5>
+              <ul>
+                <li>صورة عن السجل التجاري</li>
+                <li>صورة هوية المفوض بالتوقيع</li>
+                <li>عقد تأسيس الشركة (إن وجد)</li>
+              </ul>
+            </div>
+            <div>
+              <h5>خطوات الإجراء</h5>
+              <ul>
+                <li>تعبئة نموذج طلب الانتساب</li>
+                <li>مراجعة قسم الخدمات التجارية</li>
+                <li>استلام بطاقة العضوية</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-item">
+        <summary class="service-summary">
+          <div class="service-left">
+            <div class="service-icon">📄</div>
+            <div>
+              <div class="service-title">إصدار شهادة منشأ</div>
+              <div class="service-desc">لتوثيق منشأ البضائع المصدّرة</div>
+            </div>
+          </div>
+          <span class="chevron">▾</span>
+        </summary>
+        <div class="service-content">
+          <div class="service-content-inner">
+            <div>
+              <h5>المستندات المطلوبة</h5>
+              <ul>
+                <li>الفاتورة التجارية الأصلية</li>
+                <li>بطاقة العضوية سارية المفعول</li>
+                <li>بيان الشحنة (Packing List)</li>
+              </ul>
+            </div>
+            <div>
+              <h5>خطوات الإجراء</h5>
+              <ul>
+                <li>تقديم الطلب إلكترونياً أو حضورياً</li>
+                <li>مراجعة وتدقيق البيانات</li>
+                <li>الختم والتسليم خلال 24 ساعة</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-item">
+        <summary class="service-summary">
+          <div class="service-left">
+            <div class="service-icon">🖊️</div>
+            <div>
+              <div class="service-title">تصديق المستندات التجارية</div>
+              <div class="service-desc">تصديق الفواتير والعقود والتوكيلات</div>
+            </div>
+          </div>
+          <span class="chevron">▾</span>
+        </summary>
+        <div class="service-content">
+          <div class="service-content-inner">
+            <div>
+              <h5>المستندات المطلوبة</h5>
+              <ul>
+                <li>المستند الأصلي المراد تصديقه</li>
+                <li>بطاقة العضوية</li>
+              </ul>
+            </div>
+            <div>
+              <h5>خطوات الإجراء</h5>
+              <ul>
+                <li>تقديم المستند للمراجعة</li>
+                <li>دفع الرسوم المقررة</li>
+                <li>استلام المستند مصدّقاً</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-item">
+        <summary class="service-summary">
+          <div class="service-left">
+            <div class="service-icon">⚖️</div>
+            <div>
+              <div class="service-title">الاستشارات القانونية والتجارية</div>
+              <div class="service-desc">دعم التجار في النزاعات والاستفسارات</div>
+            </div>
+          </div>
+          <span class="chevron">▾</span>
+        </summary>
+        <div class="service-content">
+          <div class="service-content-inner">
+            <div>
+              <h5>المستندات المطلوبة</h5>
+              <ul>
+                <li>وصف موجز للحالة أو النزاع</li>
+                <li>أي مستندات ذات علاقة</li>
+              </ul>
+            </div>
+            <div>
+              <h5>خطوات الإجراء</h5>
+              <ul>
+                <li>حجز موعد استشارة</li>
+                <li>عرض الحالة على المستشار المختص</li>
+                <li>استلام توصية مكتوبة</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Contact ===================== -->
+<section class="section-pad section-alt" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">اتصل بنا</div>
+      <h2>نسعد بتواصلكم معنا</h2>
+      <p>راسلونا أو زوروا مقر الغرفة خلال أوقات الدوام الرسمي.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div>
+        <div id="formSuccess">تم استلام رسالتك بنجاح، سيتواصل معكِ فريقنا قريباً.</div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <label for="cf-name">الاسم الكامل</label>
+            <input type="text" id="cf-name" name="name" placeholder="مثال: محمد خالد">
+            <span class="form-error" id="err-name"></span>
+          </div>
+          <div class="form-row">
+            <label for="cf-email">البريد الإلكتروني</label>
+            <input type="email" id="cf-email" name="email" placeholder="example@email.com">
+            <span class="form-error" id="err-email"></span>
+          </div>
+          <div class="form-row">
+            <label for="cf-message">الرسالة</label>
+            <textarea id="cf-message" name="message" rows="5" placeholder="اكتبي رسالتك هنا..."></textarea>
+            <span class="form-error" id="err-message"></span>
+          </div>
+          <button type="submit" class="btn btn-solid" style="align-self:flex-start;">إرسال الرسالة</button>
+          <p class="form-note">لن تتم مشاركة بياناتكم مع أي جهة خارجية.</p>
+        </form>
+      </div>
+
+      <div>
+        <div class="contact-info-card">
+          <div class="info-line">
+            <div class="info-icon">📍</div>
+            <div><div class="t1">العنوان</div><div class="t2">الرمثا، محافظة إربد، الأردن</div></div>
+          </div>
+          <div class="info-line">
+            <div class="info-icon">☎️</div>
+            <div><div class="t1">الهاتف</div><div class="t2">00962-2-7383178</div></div>
+          </div>
+          <div class="info-line">
+            <div class="info-icon">✉️</div>
+            <div><div class="t1">البريد الإلكتروني</div><div class="t2">info@ramthachamber.org</div></div>
+          </div>
+          <div class="info-line">
+            <div class="info-icon">🕒</div>
+            <div><div class="t1">ساعات العمل</div><div class="t2">الأحد – الخميس، 8:00 ص – 3:30 م</div></div>
+          </div>
+          <div class="social-row">
+            <a href="#" aria-label="فيسبوك">f</a>
+            <a href="#" aria-label="إنستغرام">◎</a>
+            <a href="#" aria-label="لينكدإن">in</a>
+          </div>
+        </div>
+
+        <div class="map-placeholder" style="border-radius:10px; overflow:hidden;">
+          <iframe
+            src="https://www.google.com/maps?cid=9092527271210146420&z=17&output=embed"
+            width="100%"
+            height="100%"
+            style="border:0; min-height:200px; display:block;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Footer ===================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="t1">غرفة تجارة الرمثا</div>
+        <p>الواجهة الرقمية للتجارة والاستثمار — نخدم مجتمع الأعمال في لواء الرمثا بكفاءة وشفافية منذ عقود.</p>
+      </div>
+      <div class="footer-col">
+        <h5>روابط سريعة</h5>
+        <ul>
+          <li><a href="#about">عن الغرفة</a></li>
+          <li><a href="#services">الخدمات</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>الخدمات</h5>
+        <ul>
+          <li><a href="#services">تسجيل منشأة</a></li>
+          <li><a href="#services">شهادة منشأ</a></li>
+          <li><a href="#services">تصديق مستندات</a></li>
+          <li><a href="#services">استشارات قانونية</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>تواصل معنا</h5>
+        <ul>
+          <li><a href="#contact">نموذج التواصل</a></li>
+          <li><a href="tel:0096227383178">00962-2-7383178</a></li>
+          <li><a href="mailto:info@ramthachamber.org">info@ramthachamber.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="divider-ledger"></div>
+    <div class="footer-bottom">
+      <span>© 2026 غرفة تجارة الرمثا. جميع الحقوق محفوظة.</span>
+      <span>تصميم وتطوير — تدريب ميداني، طالبة جامعة جدارا</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="العودة إلى الأعلى">↑</button>
+
+<script>
+/* ===================== Header shrink + back to top ===================== */
+const header = document.getElementById("siteHeader");
+const toTopBtn = document.getElementById("toTop");
+window.addEventListener("scroll", ()=>{
+  const y = window.scrollY;
+  header.classList.toggle("shrink", y > 40);
+  toTopBtn.classList.toggle("show", y > 500);
+});
+toTopBtn.addEventListener("click", ()=> window.scrollTo({ top:0, behavior:"smooth" }));
+
+/* ===================== Mobile nav toggle (Hamburger) ===================== */
+const navToggle = document.getElementById("navToggle");
+navToggle.addEventListener("click", ()=>{
+  const isOpen = header.classList.toggle("open");
+  navToggle.setAttribute("aria-expanded", isOpen);
+});
+document.querySelectorAll(".main-nav a").forEach(link=>{
+  link.addEventListener("click", ()=> {
+    header.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+/* ===================== Contact form validation ===================== */
+const form = document.getElementById("contactForm");
+const successBox = document.getElementById("formSuccess");
+
+form.addEventListener("submit", (e)=>{
+  e.preventDefault();
+  let valid = true;
+
+  const name = document.getElementById("cf-name");
+  const email = document.getElementById("cf-email");
+  const message = document.getElementById("cf-message");
+
+  const errName = document.getElementById("err-name");
+  const errEmail = document.getElementById("err-email");
+  const errMessage = document.getElementById("err-message");
+
+  errName.textContent = ""; errEmail.textContent = ""; errMessage.textContent = "";
+  successBox.style.display = "none";
+
+  if(name.value.trim().length < 2){
+    errName.textContent = "الرجاء إدخال الاسم كاملاً";
+    valid = false;
+  }
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!emailPattern.test(email.value.trim())){
+    errEmail.textContent = "الرجاء إدخال بريد إلكتروني صحيح";
+    valid = false;
+  }
+  if(message.value.trim().length < 10){
+    errMessage.textContent = "الرجاء كتابة رسالة لا تقل عن 10 أحرف";
+    valid = false;
+  }
+
+  if(valid){
+    successBox.style.display = "block";
+    form.reset();
+    successBox.scrollIntoView({ behavior:"smooth", block:"center" });
+  }
+});
+</script>
+</body>
+</html>
